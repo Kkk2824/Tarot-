@@ -1,0 +1,84 @@
+<div class="tarot-container">
+  <div class="header">
+    <h1>🔮 塔罗牌选择器</h1>
+    <p class="subtitle">使用手势滑动选择你的塔罗牌</p>
+  </div>
+
+  <div class="main-content">
+    <!-- 摄像头视图 -->
+    <div class="camera-section">
+      <div class="camera-wrapper">
+        <video 
+          #videoElement 
+          class="video-preview" 
+          autoplay 
+          playsinline
+          [class.hidden]="isSelecting && handPosition">
+        </video>
+        <canvas 
+          #canvasElement 
+          class="canvas-overlay"
+          [class.visible]="isSelecting">
+        </canvas>
+        
+        <!-- 手势指示器 -->
+        <div class="gesture-indicator" *ngIf="handPosition && isSelecting">
+          <div class="hand-marker" 
+               [style.left.px]="handPosition.x" 
+               [style.top.px]="handPosition.y">
+            👋
+          </div>
+        </div>
+      </div>
+
+      <!-- 控制按钮 -->
+      <div class="controls">
+        <button class="btn btn-primary" (click)="startSelection()" [disabled]="isSelecting">
+          开始选牌
+        </button>
+        <button class="btn btn-success" (click)="selectCurrentCard()" [disabled]="!isSelecting">
+          选择当前牌
+        </button>
+        <button class="btn btn-reset" (click)="reset()" [disabled]="!isSelecting">
+          重置
+        </button>
+      </div>
+    </div>
+
+    <!-- 卡片展示区 -->
+    <div class="cards-section">
+      <div class="current-card" *ngIf="cards.length > 0 && isSelecting">
+        <div class="card-display" [class.swipe-left]="swipeDirection === 'left'" 
+             [class.swipe-right]="swipeDirection === 'right'">
+          <div class="card-number">{{ currentCardIndex + 1 }} / {{ cards.length }}</div>
+          <div class="card-name">{{ cards[currentCardIndex]?.name }}</div>
+          <div class="card-description">{{ cards[currentCardIndex]?.description }}</div>
+        </div>
+      </div>
+
+      <!-- 已选择的卡片 -->
+      <div class="selected-cards" *ngIf="selectedCards.length > 0">
+        <h2>已选择的卡片 ({{ selectedCards.length }})</h2>
+        <div class="selected-cards-list">
+          <div class="selected-card-item" *ngFor="let card of selectedCards; let i = index">
+            <div class="card-number-small">#{{ i + 1 }}</div>
+            <div class="card-name-small">{{ card.name }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 提示信息 -->
+      <div class="instructions" *ngIf="!isSelecting">
+        <h3>使用说明</h3>
+        <ul>
+          <li>点击"开始选牌"按钮开始</li>
+          <li>允许浏览器访问您的摄像头</li>
+          <li>在摄像头前左右移动您的手来浏览卡片</li>
+          <li>找到想要的卡片后，点击"选择当前牌"</li>
+          <li>可以多次选择多张卡片</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+

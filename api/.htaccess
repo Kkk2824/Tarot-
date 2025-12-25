@@ -1,0 +1,8 @@
+# 允许跨域请求
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type"
+
+# 重写规则（如果需要）
+RewriteEngine On
+
